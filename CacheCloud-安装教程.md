@@ -88,7 +88,7 @@
 10.上线版本编译一下
 >          #mvn clean compile install -Ponline
 本来还想把文件copy到opt里面去，突然发现有只接可用的脚本在script里面
->          #sh script/deploy.sh
+>          #sh script/deploy.sh /root/  //后面跟的是代码放的路径
 >          #sh script/start.sh //启动
 
 11。运行有可能启动一直没有反应，应该是内存不够，我的4G的虚拟机就不够，直接修改start.sh里面的-Xmx4g -Xms4g 改成2g就可以了
