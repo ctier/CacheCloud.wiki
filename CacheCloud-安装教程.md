@@ -65,7 +65,7 @@
 8。本地运行cachecloud
         修改配置文件
 >          #vi /root/cachecloud/cachecloud-open-web/src/main/swap/local.properties
->                  cachecloud.db.url = jdbc:mysql://127.0.0.1:3306/cachecloud //数据名称和ip
+>                  cachecloud.db.url = jdbc:mysql://127.0.0.1:3306/cachecloud //数据名称和ip，中文乱码修改成jdbc:mysql://127.0.0.1:3306/cachecloud?useUnicode=true&amp;characterEncoding=UTF-8
 >                  cachecloud.db.user = admin  //用户名
 >                  cachecloud.db.password = admin123   //密码
 >                  cachecloud.maxPoolSize = 20
@@ -84,5 +84,13 @@
 >          #cd cachecloud-open-web
 >          #mvn spring-boot:run
 这是时候就可以输入本机ip：9999登陆，用户名和密码都是admin
+
+10.上线版本编译一下
+>          #mvn clean compile install -Ponline
+本来还想把文件copy到opt里面去，突然发现有只接可用的脚本在script里面
+>          #sh script/deploy.sh
+>          #sh script/start.sh //启动
+
+11。运行有可能启动一直没有反应，应该是内存不够，我的4G的虚拟机就不够，直接修改start.sh里面的-Xmx4g -Xms4g 改成2g就可以了
 
 
