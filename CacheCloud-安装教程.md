@@ -93,4 +93,11 @@
 
 11。运行有可能启动一直没有反应，应该是内存不够，我的4G的虚拟机就不够，直接修改start.sh里面的-Xmx4g -Xms4g 改成2g就可以了
 
+12。客户机安装，直接将脚本运行就可以了
+>          #yum install wget
+>          #./cachecloud-init.sh cachecloud //ssh的帐号，然后会提示输入密码
+切记关闭防火墙。
+
+13，修改ssh端口看官方文档吧。
+
 
